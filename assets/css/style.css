@@ -1,0 +1,350 @@
+/* =========================================================
+   Virtus Soluções Imobiliárias — estilos do site
+   Cores e fontes da marca ficam nas variáveis abaixo.
+   ========================================================= */
+
+/* Fontes hospedadas no próprio site (licença OFL, em assets/fonts) */
+@font-face { font-family: "Cinzel"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/cinzel-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/cinzel-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/montserrat-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/montserrat-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/montserrat-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 800; font-style: normal; font-display: swap; src: url("../fonts/montserrat-latin-800-normal.woff2") format("woff2"); }
+
+:root {
+  --bg: #0E0E0E;
+  --surface: #151515;
+  --surface-2: #181818;
+  --line: #262626;
+  --line-strong: #34302A;
+  --text: #F2EFE8;
+  --text-soft: #C9C3B8;
+  --text-muted: #B7B1A6;
+  --text-faint: #A9A39A;
+  --gold: #CFA456;
+  --gold-light: #E2C37E;
+  --ink: #121212;
+
+  --font-display: "Cinzel", Georgia, serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+
+  --container: 1240px;
+  --radius: 20px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--gold-light); }
+a:hover { color: #F2DDA8; }
+h1, h2, h3, p { margin: 0; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.skip-link {
+  position: absolute; left: -999px; top: 8px;
+  background: var(--gold); color: var(--ink); padding: 10px 16px; border-radius: 8px; z-index: 100;
+}
+.skip-link:focus { left: 8px; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- Tipografia comum ---------- */
+.eyebrow {
+  font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
+}
+.section-title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(34px, 4vw, 52px); line-height: 1.1;
+}
+.text-gold { color: var(--gold); }
+.muted { color: var(--text-muted); line-height: 1.65; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 16px 30px; border-radius: 999px;
+  font: 700 15px var(--font-body); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: background .2s, border-color .2s, color .2s;
+}
+.btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.btn-gold { background: var(--gold); color: var(--ink); }
+.btn-gold:hover { background: var(--gold-light); color: var(--ink); }
+.btn-line { color: var(--text); border-color: #4A4640; font-weight: 600; }
+.btn-line:hover { background: rgba(207, 164, 86, .12); color: var(--text); }
+.btn-dark { background: var(--ink); color: var(--text); }
+.btn-dark:hover { background: #2a2a2a; color: var(--text); }
+.btn-outline-dark { color: var(--ink); border: 1.5px solid var(--ink); font-weight: 600; }
+.btn-outline-dark:hover { background: rgba(0, 0, 0, .08); color: var(--ink); }
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(14, 14, 14, .88);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #242424;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: 14px; padding-bottom: 14px;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+.brand:hover { color: var(--text); }
+.brand img { width: 44px; height: 45px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-name { font-weight: 800; font-size: 22px; letter-spacing: 3px; }
+.brand-sub { font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--text-faint); margin-top: 5px; }
+
+.nav { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; }
+.nav a { color: var(--text); text-decoration: none; }
+.nav a:hover { color: var(--gold-light); }
+.nav .nav-cta {
+  color: var(--gold-light); border: 1px solid var(--gold); border-radius: 999px; padding: 12px 22px; font-weight: 600;
+}
+.nav .nav-cta:hover { background: rgba(207, 164, 86, .12); }
+
+.nav-toggle {
+  display: none; width: 46px; height: 46px; border-radius: 12px;
+  border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer;
+  align-items: center; justify-content: center;
+}
+.nav-toggle svg { width: 22px; height: 22px; }
+
+@media (max-width: 900px) {
+  .nav-toggle { display: inline-flex; }
+  .nav {
+    position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: #111; border-bottom: 1px solid #242424; padding: 8px 24px 20px;
+    display: none;
+  }
+  .nav.is-open { display: flex; }
+  .nav a { padding: 14px 0; border-bottom: 1px solid #1f1f1f; }
+  .nav .nav-cta { margin-top: 14px; text-align: center; border-bottom: 1px solid var(--gold); }
+}
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow-x: clip; }
+.hero-ring {
+  position: absolute; border-radius: 50%; pointer-events: none;
+}
+.hero-ring--1 { right: -180px; top: -160px; width: 820px; height: 820px; border: 1px solid rgba(207, 164, 86, .22); }
+.hero-ring--2 { right: -60px; top: -40px; width: 580px; height: 580px; border: 1px solid rgba(207, 164, 86, .14); }
+
+.hero-inner {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 56px;
+  padding-top: 88px; padding-bottom: 140px;
+}
+.hero-copy { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.hero-kicker { display: flex; align-items: center; gap: 12px; }
+.hero-kicker::before { content: ""; width: 40px; height: 1px; background: var(--gold); }
+.hero h1 {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(42px, 6.4vw, 88px); line-height: 1.04; letter-spacing: 1px;
+}
+.hero-lead { font-size: 19px; line-height: 1.6; color: var(--text-soft); max-width: 560px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+
+.hero-art { flex: 1 1 340px; display: flex; justify-content: center; position: relative; }
+.hero-art::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(207, 164, 86, .20) 0%, rgba(207, 164, 86, 0) 68%);
+}
+.hero-art img { width: min(440px, 80vw); height: auto; position: relative; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .6)); }
+
+/* ---------- Busca ---------- */
+.search-wrap { margin-top: -80px; position: relative; z-index: 2; }
+.search {
+  background: #171717; border: 1px solid #2E2B26; border-radius: var(--radius);
+  padding: 22px; box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab {
+  min-height: 44px; padding: 10px 22px; border-radius: 999px; cursor: pointer;
+  font: 600 14px var(--font-body); background: transparent; color: #E9E4DA; border: 1px solid #3A3630;
+}
+.tab[aria-selected="true"] { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.search-fields { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+
+.field {
+  display: flex; flex-direction: column; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-faint);
+}
+.field--sm { flex: 1 1 200px; }
+.field--lg { flex: 2 1 260px; }
+.input {
+  height: 54px; border-radius: 12px; border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--text); padding: 0 16px;
+  font: 500 15px var(--font-body); text-transform: none; letter-spacing: 0; width: 100%;
+}
+textarea.input { height: auto; padding: 14px 16px; resize: vertical; }
+.input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.search .btn { border-radius: 12px; height: 54px; min-height: 54px; padding: 0 34px; }
+
+/* ---------- Faixa dourada ---------- */
+.ribbon { margin-top: 72px; background: var(--gold); color: var(--ink); }
+.ribbon-inner {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px;
+  padding-top: 20px; padding-bottom: 20px;
+  font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: 1.5px; text-transform: uppercase;
+}
+.ribbon-inner span + span::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; background: var(--ink);
+  transform: rotate(45deg); margin-right: 22px; vertical-align: middle;
+}
+
+/* ---------- Seções ---------- */
+.section { padding-top: 100px; padding-bottom: 40px; }
+.section-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 52px;
+}
+.section-head > div { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+.section-head > p { max-width: 400px; font-size: 16px; }
+.section-head--center { flex-direction: column; align-items: center; text-align: center; }
+
+/* Cartões */
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: border-color .25s, transform .25s;
+}
+.card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.service { padding: 34px; display: flex; flex-direction: column; gap: 18px; }
+.service svg { width: 40px; height: 40px; }
+.service h3 { font-size: 21px; font-weight: 700; }
+.service p { font-size: 15px; }
+
+/* Imóveis */
+.link-arrow { font-weight: 600; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.link-arrow svg { width: 16px; height: 16px; }
+.listings { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.listing { overflow: hidden; display: flex; flex-direction: column; border-radius: 22px; }
+.listing-photo {
+  height: 240px; position: relative; display: flex; align-items: center; justify-content: center;
+  background-color: #1B1B1B;
+  background-image: repeating-linear-gradient(135deg, rgba(207, 164, 86, .07) 0 2px, transparent 2px 18px);
+}
+.listing-photo img { width: 100%; height: 100%; object-fit: cover; }
+.listing-photo .placeholder { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8E887E; }
+.tag {
+  position: absolute; left: 16px; top: 16px; background: var(--gold); color: var(--ink);
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 7px 12px; border-radius: 999px;
+}
+.listing-body { padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+.listing-place { font-size: 13px; color: var(--text-faint); display: flex; align-items: center; gap: 6px; }
+.listing-place svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.listing h3 { font-size: 20px; font-weight: 700; }
+.listing-specs {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--text-soft);
+  padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.listing-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.price { font-family: var(--font-display); font-weight: 700; font-size: 24px; color: var(--gold-light); }
+.listing-foot a { font-size: 14px; font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Ágio */
+.agio {
+  border: 1px solid var(--gold); border-radius: 28px; padding: clamp(32px, 5vw, 64px);
+  display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; background: var(--ink);
+}
+.agio-copy { flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px; }
+.agio-copy .muted { max-width: 520px; font-size: 16px; line-height: 1.7; }
+.agio-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.agio-steps { flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px; }
+.step-card {
+  display: flex; gap: 18px; padding: 22px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line);
+}
+.step-card .num { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--gold); line-height: 1; }
+.step-card div { display: flex; flex-direction: column; gap: 6px; }
+.step-card h3 { font-size: 18px; font-weight: 700; }
+.step-card p { font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+
+/* Consórcio */
+.consorcio {
+  background: var(--gold); color: var(--ink); border-radius: 28px; padding: clamp(36px, 6vw, 72px);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 48px; position: relative; overflow: hidden;
+}
+.consorcio-mark { position: absolute; right: -40px; bottom: -70px; width: 380px; height: auto; opacity: .13; pointer-events: none; }
+.consorcio-copy { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; position: relative; }
+.consorcio-copy .eyebrow { color: var(--ink); font-weight: 700; }
+.consorcio h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.08; }
+.consorcio p { font-size: 17px; line-height: 1.65; max-width: 560px; font-weight: 500; }
+.consorcio-actions { flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+
+/* Como funciona */
+.steps .step { border-top: 1px solid var(--gold); padding-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.steps .num { font-family: var(--font-display); font-size: 64px; font-weight: 700; line-height: 1; color: var(--gold); }
+.steps h3 { font-size: 21px; font-weight: 700; }
+.steps p { font-size: 15px; }
+
+/* Contato */
+.contact {
+  background: var(--surface); border: 1px solid #2E2B26; border-radius: 28px; padding: clamp(32px, 5vw, 64px);
+  display: flex; flex-wrap: wrap; gap: 48px;
+}
+.contact-copy { flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px; }
+.contact-copy h2 { font-size: clamp(32px, 3.6vw, 48px); }
+.contact-list { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
+.contact-list li { display: flex; align-items: center; gap: 12px; }
+.contact-list svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.contact-list a { color: var(--text); text-decoration: none; }
+.contact-list a:hover { color: var(--gold-light); }
+.contact-form { flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px; }
+.contact-form .field { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--text-soft); }
+.contact-form .btn { margin-top: 6px; min-height: 58px; font-size: 16px; }
+.form-note { font-size: 13px; color: var(--text-faint); }
+
+/* Rodapé */
+.site-footer { border-top: 1px solid #242424; margin-top: 110px; }
+.footer-inner {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px;
+  padding-top: 48px; padding-bottom: 48px;
+}
+.site-footer .brand img { width: 52px; height: 53px; }
+.site-footer .brand-name { font-size: 24px; }
+.footer-info { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-faint); text-align: right; }
+.footer-info a { color: var(--text-faint); text-decoration: none; }
+.footer-info a:hover { color: var(--gold-light); }
+
+/* Botão flutuante do WhatsApp */
+.whats-float {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  width: 60px; height: 60px; border-radius: 50%; background: var(--gold); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+}
+.whats-float:hover { background: var(--gold-light); color: var(--ink); }
+.whats-float svg { width: 28px; height: 28px; }
+
+@media (max-width: 640px) {
+  .hero-inner { padding-top: 56px; padding-bottom: 120px; gap: 36px; }
+  .hero-actions .btn, .agio-actions .btn { flex: 1 1 100%; }
+  .search .btn { width: 100%; }
+  .ribbon-inner { font-size: 15px; gap: 10px 18px; }
+  .ribbon-inner span + span::before { margin-right: 18px; }
+  .footer-info { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}
